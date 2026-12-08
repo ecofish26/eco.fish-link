@@ -83,6 +83,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section id="listbox" hidden>
   <h2>3. Daftar link <span id="count" class="hint"></span></h2>
   <div id="list"></div>
+  <label for="theme">Tema bawaan situs</label>
+  <select id="theme"><option value="oranye">Oranye</option><option value="cokelat">Oranye Malam</option><option value="laut">Laut</option><option value="samudra">Samudra</option><option value="hutan">Hutan</option><option value="zamrud">Zamrud</option><option value="lavender">Lavender</option><option value="mawar">Mawar</option><option value="malam">Malam</option></select>
+  <p class="hint">Dipakai untuk pengunjung baru. Pengunjung tetap bisa memilih tema sendiri lewat tombol 🎨.</p>
   <div class="bar"><button id="commit" class="pri" disabled>Commit ke GitHub</button><span id="dirty" class="hint"></span></div>
   <p class="hint">Perubahan baru tampil di situs setelah commit, sekitar 1 menit.</p>
 </section>
@@ -224,10 +227,11 @@ $('#load').onclick = async () => {
     data = JSON.parse(b64d(j.content)); data.links = data.links || []; data.profile = data.profile || {}; sha = j.sha; dirty = false;
     localStorage.setItem('hub-cfg', JSON.stringify({ o: c.o, r: c.r, b: c.b }));
     if ($('#keep').checked) sessionStorage.setItem('hub-t', c.t);
-    $('#edit').hidden = $('#listbox').hidden = false; drawList(); toast('Data dimuat.', 'ok');
+    $('#edit').hidden = $('#listbox').hidden = false; drawList(); $('#theme').value = data.profile.theme || 'oranye'; toast('Data dimuat.', 'ok');
   } catch (err) { toast(err.message, 'err'); }
 };
 
+$('#theme').onchange = () => { data.profile.theme = $('#theme').value; mark(); };
 $('#commit').onclick = async () => {
   try {
     $('#commit').disabled = true;

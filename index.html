@@ -6,17 +6,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Kumpulan Webapp</title>
-<meta name="claude:search" content="Etalase aplikasi web berupa kartu bergambar screenshot, dikelompokkan per kategori yang bisa dilipat, dengan pencarian, detail aplikasi bergaya bottom sheet, mode gelap, dan link berpassword. Material You hangat oranye-krem. Mirip toko aplikasi atau Linktree.">
+<meta name="claude:search" content="Etalase aplikasi web berupa kartu bergambar screenshot, dikelompokkan per kategori yang bisa dilipat, dengan pencarian, detail aplikasi bergaya bottom sheet, sembilan pilihan tema warna terang dan gelap, dan link berpassword. Material You. Mirip toko aplikasi atau Linktree.">
 <style>
 :root{--bg:#fff8f0;--card:#fffdf9;--tonal:#fde9cf;--pri:#e8730c;--onpri:#fff;--line:#ecd9c0;--text:#2b2118;--muted:#7a6652;--hero1:#2b1d10;--hero2:#7a4416;--err:#c62828;--sh:0 1px 2px rgba(60,30,0,.08),0 6px 16px rgba(60,30,0,.06)}
-:root[data-theme=dark]{--bg:#1c1610;--card:#261e15;--tonal:#3a2c1c;--pri:#ffb36b;--onpri:#2b1500;--line:#4a3a28;--text:#f3e8da;--muted:#b8a690;--hero1:#120d08;--hero2:#4a2a0e;--err:#ff8a80;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.3)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Google Sans",Roboto,"Segoe UI",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .hero{background:linear-gradient(120deg,var(--hero1),var(--hero2),var(--hero1));background-size:200% 200%;animation:flow 16s ease infinite;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 32px;border-radius:0 0 32px 32px}
 .hero .in{max-width:960px;margin:0 auto}
-.top{display:flex;justify-content:flex-end}
+.top{position:relative;display:flex;justify-content:flex-end}
+.pk{position:absolute;top:46px;right:0;z-index:20;width:264px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:sheet .25s cubic-bezier(.2,.8,.2,1)}
+.pk[hidden]{display:none}
+.sw{display:grid;gap:4px;justify-items:center;background:none;border:0;cursor:pointer;font-size:11px;color:var(--muted)}
+.sw i{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;transition:transform .2s}
+.sw:hover i{transform:scale(1.1)}
+.sw.on{color:var(--text);font-weight:600}.sw.on i{box-shadow:0 0 0 3px var(--pri)}
 .ib{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;transition:transform .2s,background .2s}
 .ib:hover{background:rgba(255,255,255,.3);transform:rotate(20deg)}
 .id{display:flex;gap:16px;align-items:center;margin-top:6px}
@@ -77,6 +82,14 @@ dialog::backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(4px);animation:f
 .cta{display:block;text-align:center;padding:13px;border-radius:999px;border:0;background:var(--pri);color:var(--onpri);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s,filter .2s}
 .cta:hover{filter:brightness(1.07)}.cta:active{transform:scale(.98)}.cta:disabled{opacity:.6}
 .err{color:var(--err);font-size:13px;min-height:1.3em}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;text-align:center;padding:24px;transition:opacity .5s ease,visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .ring{width:76px;height:76px;border-radius:50%;border:5px solid rgba(255,255,255,.18);border-top-color:var(--pri);animation:spin 1s linear infinite}
+#sn{font-size:18px;font-weight:600;animation:fade .6s both}
+#splash .ld{width:160px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+#splash .ld i{display:block;width:40%;height:100%;border-radius:4px;background:var(--pri);animation:load 1.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 @keyframes up{from{opacity:0;transform:translateY(18px) scale(.97)}}
 @keyframes sheet{from{transform:translateY(48px);opacity:0}}
 @keyframes fade{from{opacity:0}}
@@ -85,8 +98,9 @@ dialog::backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(4px);animation:f
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-live="polite"><div class="ring"></div><div id="sn">Memuat aplikasi…</div><div class="ld"><i></i></div></div>
 <div class="hero"><div class="in">
-  <div class="top"><button id="th" class="ib" aria-label="Ganti mode terang atau gelap">☾</button></div>
+  <div class="top"><button id="th" class="ib" aria-label="Pilih tema tampilan" aria-haspopup="true">🎨</button><div id="pk" class="pk" hidden></div></div>
   <div class="id"><div id="av" class="av"></div><div><h1 id="name">Memuat…</h1><p id="bio"></p><span id="cnt"></span></div></div>
 </div></div>
 <main>
@@ -107,11 +121,40 @@ const $ = s => document.querySelector(s);
 const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
 let data = { profile: {}, links: [] }, opened = null;
 
+const THEMES = `oranye|Oranye|0|#fff8f0|#fffdf9|#fde9cf|#e8730c|#fff|#ecd9c0|#2b2118|#7a6652|#2b1d10|#7a4416
+cokelat|Oranye Malam|1|#1c1610|#261e15|#3a2c1c|#ffb36b|#2b1500|#4a3a28|#f3e8da|#b8a690|#120d08|#4a2a0e
+laut|Laut|0|#f1f8fd|#fbfeff|#d6ecfa|#0b7bc4|#fff|#c6dfef|#12263a|#53708a|#0b2a4a|#1478b8
+samudra|Samudra|1|#0d1620|#14212e|#1c3247|#5cb8ff|#00213a|#26405a|#e3eef8|#8fa9c0|#07101a|#12446b
+hutan|Hutan|0|#f2f8f1|#fbfefa|#d9eed6|#2e7d32|#fff|#c8e0c4|#15261a|#55705a|#0e3b1b|#2f7a3a
+zamrud|Zamrud|1|#0a1f12|#11301c|#1b4a2c|#6ee09a|#02210f|#235a37|#e4f5ea|#93bfa3|#06160c|#14663a
+lavender|Lavender|0|#f7f3fd|#fdfbff|#e6dbf8|#7b3fd4|#fff|#dacdf0|#241838|#6f5f8c|#2a1458|#7b3fd4
+mawar|Mawar|0|#fff4f6|#fffbfc|#fcdde4|#d6336c|#fff|#f1cbd5|#31141f|#8a5a69|#4a0f26|#d6336c
+malam|Malam|1|#0d1117|#161b22|#21262d|#2f81f7|#fff|#30363d|#e6edf3|#8b949e|#010409|#1f3b66`.split('\n').map(r => { const x = r.split('|'); return { id: x[0], n: x[1], d: x[2] === '1', c: { bg: x[3], card: x[4], tonal: x[5], pri: x[6], onpri: x[7], line: x[8], text: x[9], muted: x[10], hero1: x[11], hero2: x[12] } }; });
 const root = document.documentElement;
-const setTheme = t => { root.dataset.theme = t; $('#th').textContent = t === 'dark' ? '☀' : '☾'; try { localStorage.setItem('theme', t); } catch {} };
-let saved = null; try { saved = localStorage.getItem('theme'); } catch {}
-setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-$('#th').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+let saved = null; try { saved = localStorage.getItem('tema'); } catch {}
+let curTheme = 'oranye';
+function applyTheme(id, remember) {
+  const t = THEMES.find(x => x.id === id) || THEMES[0];
+  Object.entries(t.c).forEach(([k, v]) => root.style.setProperty('--' + k, v));
+  root.style.setProperty('--sh', t.d ? '0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.3)' : '0 1px 2px rgba(60,30,0,.08),0 6px 16px rgba(60,30,0,.06)');
+  root.style.setProperty('--err', t.d ? '#ff8a80' : '#c62828');
+  root.style.colorScheme = t.d ? 'dark' : 'light';
+  curTheme = t.id;
+  if (remember) { saved = t.id; try { localStorage.setItem('tema', t.id); } catch {} }
+  drawPicker();
+}
+function drawPicker() {
+  const pk = $('#pk'); pk.replaceChildren();
+  THEMES.forEach(t => {
+    const b = document.createElement('button'); b.className = 'sw' + (t.id === curTheme ? ' on' : ''); b.setAttribute('aria-label', 'Tema ' + t.n);
+    const i = document.createElement('i'); i.style.background = 'linear-gradient(135deg,' + t.c.hero1 + ',' + t.c.hero2 + ' 55%,' + t.c.pri + ')'; i.textContent = t.id === curTheme ? '✓' : '';
+    b.append(i, document.createTextNode(t.n)); b.onclick = () => applyTheme(t.id, true); pk.append(b);
+  });
+}
+$('#th').onclick = e => { e.stopPropagation(); $('#pk').hidden = !$('#pk').hidden; };
+document.addEventListener('click', e => { if (!e.target.closest('.pk')) $('#pk').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#pk').hidden = true; });
+applyTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'cokelat' : 'oranye'), false);
 
 function img(src, name, cls) {
   const u = src && safeUrl(src);
@@ -194,7 +237,7 @@ function render() {
     groups.get(k).push({ ...l, url });
   });
   if (!term) $('#cnt').textContent = total + ' aplikasi · ' + groups.size + ' kategori';
-  if (opened === null) opened = new Set(groups.size ? [[...groups.keys()][0]] : []);
+  if (opened === null) opened = new Set();
   if (!groups.size) { box.append(el('div', 'empty', 'Tidak ada aplikasi yang cocok.')); return; }
   let i = 0;
   groups.forEach((items, cat) => {
@@ -212,9 +255,15 @@ function render() {
 const cats = () => new Set((data.links || []).map(l => l.category || 'Lainnya'));
 $('#openAll').onclick = () => { opened = cats(); render(); };
 $('#closeAll').onclick = () => { opened = new Set(); render(); };
+const t0 = performance.now();
+function hideSplash() {
+  const sp = $('#splash'); if (!sp || sp.dataset.go) return; sp.dataset.go = 1;
+  setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 600); }, Math.max(0, 1000 - (performance.now() - t0)));
+}
+setTimeout(hideSplash, 8000);
 fetch('data/links.json', { cache: 'no-store' })
-  .then(r => r.json()).then(j => { data = j; render(); })
-  .catch(() => { $('#name').textContent = 'Gagal memuat data'; });
+  .then(r => r.json()).then(j => { data = j; if (!saved && THEMES.some(t => t.id === (j.profile || {}).theme)) applyTheme(j.profile.theme, false); $('#sn').textContent = (j.profile || {}).name || 'Kumpulan Webapp'; render(); hideSplash(); })
+  .catch(() => { $('#name').textContent = 'Gagal memuat data'; hideSplash(); });
 $('#q').addEventListener('input', render);
 </script>
 </body>
