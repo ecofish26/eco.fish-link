@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Admin · Kumpulan Webapp</title>
-<meta name="claude:search" content="Halaman admin untuk menambah, mengubah, mengurutkan, dan menghapus link webapp lewat GitHub API menggunakan token pribadi. Mendukung password per link. Tampilan Material hangat bernuansa oranye dan krem.">
+<meta name="claude:search" content="Halaman admin untuk menambah, mengubah, mengurutkan, dan menghapus link webapp lewat GitHub API menggunakan token pribadi. Mendukung password dan screenshot per link. Tampilan Material hangat bernuansa oranye dan krem.">
 <style>
 :root{--bg:#fff8f0;--panel:#fffdf9;--line:#ecd9c0;--text:#2b2118;--muted:#7a6652;--blue:#e8730c;--green:#e8730c;--red:#c62828}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1610;--panel:#261e15;--line:#4a3a28;--text:#f3e8da;--muted:#b8a690;--blue:#ffb36b;--green:#c85f00;--red:#ff8a80}}
@@ -73,6 +73,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <input id="logo" placeholder="URL gambar, atau unggah file di bawah">
   <input id="file" type="file" accept="image/png,image/jpeg,image/webp" style="margin-top:6px">
   <p class="hint">Unggahan maks. 300 KB, disimpan di folder logos/ pada repo.</p>
+  <label for="shotf">Screenshot aplikasi (opsional, maks. 5)</label>
+  <input id="shotf" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+  <div id="shots" class="bar"></div>
+  <p class="hint">Gambar dikecilkan otomatis. Screenshot pertama menjadi sampul kartu. Ketuk nama file untuk menghapus.</p>
   <div class="bar"><button id="add" class="pri">Simpan ke daftar</button><button id="cancel" hidden>Batal edit</button></div>
 </section>
 
@@ -87,7 +91,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script>
 const $ = s => document.querySelector(s);
 const PATH = 'data/links.json';
-let data = { profile: {}, links: [] }, sha = null, editing = -1, dirty = false;
+let data = { profile: {}, links: [] }, sha = null, editing = -1, dirty = false, shots = [];
 
 const toast = (t, cls) => { const m = $('#msg'); m.textContent = t; m.className = cls || ''; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', 5000); };
 const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
@@ -142,9 +146,9 @@ const del = i => { if (confirm('Hapus "' + data.links[i].title + '"?')) { data.l
 function edit(i) {
   editing = i; const l = data.links[i];
   $('#title').value = l.title; $('#cat').value = l.category || ''; $('#url').value = l.url || ''; $('#pw').value = ''; $('#url').placeholder = l.enc ? 'Terkunci. Kosongkan agar tetap, atau isi link baru' : ''; $('#desc').value = l.desc || ''; $('#logo').value = l.logo || '';
-  $('#ftitle').textContent = '2. Ubah link'; $('#cancel').hidden = false; $('#edit').scrollIntoView();
+  shots = [...(data.links[i].shots || [])]; drawShots(); $('#ftitle').textContent = '2. Ubah link'; $('#cancel').hidden = false; $('#edit').scrollIntoView();
 }
-function resetForm() { editing = -1; ['title', 'cat', 'url', 'desc', 'logo', 'file', 'pw'].forEach(k => $('#' + k).value = ''); $('#ftitle').textContent = '2. Tambah link'; $('#cancel').hidden = true; $('#url').placeholder = ''; }
+function resetForm() { editing = -1; ['title', 'cat', 'url', 'desc', 'logo', 'file', 'pw'].forEach(k => $('#' + k).value = ''); $('#ftitle').textContent = '2. Tambah link'; $('#cancel').hidden = true; $('#url').placeholder = ''; shots = []; drawShots(); }
 
 $('#cancel').onclick = resetForm;
 $('#add').onclick = async () => {
@@ -155,7 +159,7 @@ $('#add').onclick = async () => {
   if (raw && !url) return toast('Link harus diawali http:// atau https://', 'err');
   const logo = $('#logo').value.trim();
   if (logo && !/^logos\/[\w.-]+$/.test(logo) && !safeUrl(logo)) return toast('Logo harus berupa URL https atau file hasil unggahan.', 'err');
-  const item = { category: $('#cat').value.trim() || 'Lainnya', title, desc: $('#desc').value.trim(), logo };
+  const item = { category: $('#cat').value.trim() || 'Lainnya', title, desc: $('#desc').value.trim(), logo, shots: [...shots] };
   try {
     if (pw) {
       if (pw.length < 8) return toast('Password minimal 8 karakter.', 'err');
@@ -186,6 +190,31 @@ $('#file').onchange = async e => {
     await gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Tambah logo', content: btoa(bin), branch: cfg().b }) });
     $('#logo').value = name; toast('Logo terunggah. Klik Simpan ke daftar.', 'ok');
   } catch (err) { toast(err.message, 'err'); }
+};
+
+function drawShots() {
+  const b = $('#shots'); b.replaceChildren();
+  shots.forEach((p, i) => { const x = document.createElement('button'); x.textContent = (i + 1) + '. ' + p.split('/').pop() + ' ✕'; x.onclick = () => { shots.splice(i, 1); drawShots(); }; b.append(x); });
+}
+async function shrink(f) {
+  const bm = await createImageBitmap(f), sc = Math.min(1, 720 / bm.width);
+  const c = document.createElement('canvas'); c.width = Math.round(bm.width * sc); c.height = Math.round(bm.height * sc);
+  c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+  const buf = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', .82))).arrayBuffer());
+  let bin = ''; buf.forEach(x => bin += String.fromCharCode(x)); return btoa(bin);
+}
+$('#shotf').onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = '';
+  for (const f of fs) {
+    if (shots.length >= 5) { toast('Maksimal 5 screenshot.', 'err'); break; }
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { toast('Hanya PNG, JPG, atau WebP.', 'err'); continue; }
+    try {
+      toast('Mengunggah ' + f.name + '…');
+      const name = 'shots/' + Date.now() + '-' + shots.length + '.jpg';
+      await gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Tambah screenshot', content: await shrink(f), branch: cfg().b }) });
+      shots.push(name); drawShots(); toast('Terunggah. Klik Simpan ke daftar.', 'ok');
+    } catch (err) { toast(err.message, 'err'); break; }
+  }
 };
 
 $('#load').onclick = async () => {
