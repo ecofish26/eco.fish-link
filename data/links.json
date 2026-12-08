@@ -9,15 +9,17 @@
       "category": "Kumpulan Aplikasi",
       "title": "Ecosystem Fishery",
       "desc": "Semua aplikasi perikanan dalam satu tempat. Pilih, lalu langsung pakai.",
-      "url": "https://sites.google.com/view/ecosystem-fishery/ecosystem-fishery?pli=1&authuser=0",
-      "logo": ""
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/ecosystem-fishery/ecosystem-fishery?pli=1&authuser=0"
     },
     {
       "category": "Kumpulan Aplikasi",
       "title": "FIAPRO MART",
       "desc": "Marketplace Jual Beli Ikan Jurusan APAT SMK N 1 Plosoklaten",
-      "url": "https://sites.google.com/view/fiapro-mart/fiapro-mart",
-      "logo": ""
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/fiapro-mart/fiapro-mart"
     },
     {
       "category": "Kumpulan Aplikasi",
@@ -225,7 +227,7 @@
       "category": "Khusus Ujian",
       "title": "Portal Kuis",
       "desc": "Belajar lebih mudah dalam satu aplikasi",
-      "logo": "",
+      "logo": "logos/1796732880591.png",
       "shots": [],
       "url": "https://sites.google.com/view/portalkuisonline/portal-kuis-online"
     },
