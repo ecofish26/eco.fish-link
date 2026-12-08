@@ -1,0 +1,16 @@
+{
+  "profile": {
+    "name": "Muhammad Verbrian Ariputra",
+    "bio": "Creator of @ecosystem.fishery",
+    "logo": ""
+  },
+  "links": [
+    {
+      "category": "Kumpulan Aplikasi",
+      "title": "Contoh Aplikasi",
+      "desc": "Ganti ini lewat admin.html",
+      "url": "https://example.com",
+      "logo": ""
+    }
+  ]
+}
