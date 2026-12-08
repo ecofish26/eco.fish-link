@@ -65,6 +65,30 @@
       "desc": "Pengajuan Surat Dispensasi Siswa",
       "logo": "",
       "url": "https://sites.google.com/view/pengajuan-dispen/pengajuan-surat-dispen"
+    },
+    {
+      "category": "Jurnal Kegiatan Praktik",
+      "title": "PRESENSI PRAKTIK AGRIPRENEUR PERIKANAN",
+      "desc": "Form Presensi Praktik Siswa & Pencatatan Produk Hasil Perikanan Kelompok",
+      "logo": "",
+      "shots": [],
+      "url": "https://script.google.com/macros/s/AKfycbzWDHhHTIHYjlTOkXzLC-jrLcWrcD-zoao6uKbZ5YX_FgxtDM6jzsmfvKlmFeQ7ZB0P/exec"
+    },
+    {
+      "category": "Jurnal Kegiatan Praktik",
+      "title": "PRESENSI PRAKTIK KIK",
+      "desc": "Form Presensi Praktik Siswa & Pencatatan Produk Kelompok",
+      "logo": "",
+      "shots": [],
+      "url": "https://script.google.com/macros/s/AKfycbxkQMnf_6tMgjdp9RGyK3K-YCyDGgK3g1rdmbd_GDoxJWIJXA5Z3ELHmUTC5GAos_BC/exec"
+    },
+    {
+      "category": "Jurnal Kegiatan Praktik",
+      "title": "E-Tugas UKK APAT",
+      "desc": "Laporan penjualan UKK",
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/ukkapat/e-tugas-ukk-apat"
     }
   ]
 }
