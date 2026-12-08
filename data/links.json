@@ -46,6 +46,13 @@
       "desc": "Media Pembelajaran Interaktif 3D — Agribisnis Perikanan",
       "url": "https://script.google.com/macros/s/AKfycbzmbNj1Yhor2cvM3MoXes-7Sy8NuJxMcgZN_LlhVod5vMhYtp7i3wZ_rIiSKJNR8U1T/exec",
       "logo": ""
+    },
+    {
+      "category": "SImulator Pembelajaran",
+      "title": "Fishery Supply Chain Simulator",
+      "desc": "Simulasi Sistem Rantai Pasok Perikanan",
+      "url": "https://sites.google.com/view/fscsv2/fscs",
+      "logo": "logos/1796727607348.jpg"
     }
   ]
 }
