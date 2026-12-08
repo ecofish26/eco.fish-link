@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Admin · Kumpulan Webapp</title>
+<meta name="claude:search" content="Halaman admin untuk menambah, mengubah, mengurutkan, dan menghapus link webapp lewat GitHub API menggunakan token pribadi. Tampilan Material hangat bernuansa oranye dan krem.">
+<style>
+:root{--bg:#fff8f0;--panel:#fffdf9;--line:#ecd9c0;--text:#2b2118;--muted:#7a6652;--blue:#e8730c;--green:#e8730c;--red:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1610;--panel:#261e15;--line:#4a3a28;--text:#f3e8da;--muted:#b8a690;--blue:#ffb36b;--green:#c85f00;--red:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:20px;margin:0 0 16px}
+h2{font-size:14px;margin:0 0 12px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:7px 12px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;font:inherit}
+input:focus,button:focus-visible,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:520px){.g{grid-template-columns:1fr}}
+.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+button{padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font:inherit;font-weight:500;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.pri{background:var(--green);border-color:transparent;color:#fff}
+button.dng{color:var(--red)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.item{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .tx{flex:1;min-width:0}
+.item .tx b,.item .tx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tx span{color:var(--muted);font-size:12px}
+.item button{padding:2px 8px}
+#msg{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:728px;margin:auto;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);display:none}
+#msg.err{border-color:var(--red)}#msg.ok{border-color:var(--green)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400}.chk input{width:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Admin · Kumpulan Webapp</h1>
+
+<section id="conn">
+  <h2>1. Hubungkan ke GitHub</h2>
+  <div class="g">
+    <div><label for="owner">Username GitHub</label><input id="owner" autocomplete="off"></div>
+    <div><label for="repo">Nama repository</label><input id="repo" autocomplete="off"></div>
+  </div>
+  <label for="branch">Branch</label><input id="branch" value="main">
+  <label for="token">Personal access token</label>
+  <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+  <label class="chk"><input id="keep" type="checkbox"> Ingat token selama tab ini terbuka</label>
+  <p class="hint">Token hanya dikirim ke api.github.com dan tidak disimpan permanen.</p>
+  <div class="bar"><button id="load" class="pri">Muat data</button></div>
+</section>
+
+<section id="edit" hidden>
+  <h2 id="ftitle">2. Tambah link</h2>
+  <label for="title">Judul</label><input id="title" maxlength="80">
+  <div class="g">
+    <div><label for="cat">Kategori</label><input id="cat" list="cats" maxlength="60"><datalist id="cats"></datalist></div>
+    <div><label for="url">Link (https://…)</label><input id="url" type="url" inputmode="url"></div>
+  </div>
+  <label for="desc">Deskripsi singkat</label><input id="desc" maxlength="120">
+  <label for="logo">Logo (opsional)</label>
+  <input id="logo" placeholder="URL gambar, atau unggah file di bawah">
+  <input id="file" type="file" accept="image/png,image/jpeg,image/webp" style="margin-top:6px">
+  <p class="hint">Unggahan maks. 300 KB, disimpan di folder logos/ pada repo.</p>
+  <div class="bar"><button id="add" class="pri">Simpan ke daftar</button><button id="cancel" hidden>Batal edit</button></div>
+</section>
+
+<section id="listbox" hidden>
+  <h2>3. Daftar link <span id="count" class="hint"></span></h2>
+  <div id="list"></div>
+  <div class="bar"><button id="commit" class="pri" disabled>Commit ke GitHub</button><span id="dirty" class="hint"></span></div>
+  <p class="hint">Perubahan baru tampil di situs setelah commit, sekitar 1 menit.</p>
+</section>
+<div id="msg" role="status"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const PATH = 'data/links.json';
+let data = { profile: {}, links: [] }, sha = null, editing = -1, dirty = false;
+
+const toast = (t, cls) => { const m = $('#msg'); m.textContent = t; m.className = cls || ''; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', 5000); };
+const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+const cfg = () => ({ o: $('#owner').value.trim(), r: $('#repo').value.trim(), b: $('#branch').value.trim() || 'main', t: $('#token').value.trim() });
+
+async function gh(path, opt = {}) {
+  const { o, r, t } = cfg();
+  if (!/^[\w.-]+$/.test(o) || !/^[\w.-]+$/.test(r)) throw new Error('Username atau nama repo tidak valid.');
+  const res = await fetch(`https://api.github.com/repos/${o}/${r}/contents/${path}`, {
+    ...opt, cache: 'no-store',
+    headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + t, 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' }
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(res.status === 401 ? 'Token salah atau kedaluwarsa.' : res.status === 403 || res.status === 404 ? 'Akses ditolak atau repo tidak ditemukan. Cek izin token (Contents: Read and write).' : res.status === 409 || res.status === 422 ? 'Konflik versi. Klik Muat data lalu coba lagi.' : (j.message || 'Gagal (' + res.status + ')'));
+  return j;
+}
+
+function drawList() {
+  const box = $('#list'); box.replaceChildren();
+  data.links.forEach((l, i) => {
+    const row = document.createElement('div'); row.className = 'item';
+    const tx = document.createElement('div'); tx.className = 'tx';
+    const b = document.createElement('b'); b.textContent = l.title;
+    const s = document.createElement('span'); s.textContent = (l.category || 'Lainnya') + ' · ' + l.url;
+    tx.append(b, s);
+    const mk = (txt, fn, cls, dis) => { const x = document.createElement('button'); x.textContent = txt; x.onclick = fn; if (cls) x.className = cls; x.disabled = !!dis; x.setAttribute('aria-label', txt); return x; };
+    row.append(tx,
+      mk('↑', () => move(i, -1), '', i === 0), mk('↓', () => move(i, 1), '', i === data.links.length - 1),
+      mk('Ubah', () => edit(i)), mk('Hapus', () => del(i), 'dng'));
+    box.append(row);
+  });
+  $('#count').textContent = '(' + data.links.length + ')';
+  const cats = [...new Set(data.links.map(l => l.category).filter(Boolean))];
+  $('#cats').replaceChildren(...cats.map(c => Object.assign(document.createElement('option'), { value: c })));
+  $('#commit').disabled = !dirty;
+  $('#dirty').textContent = dirty ? 'Ada perubahan belum di-commit.' : '';
+}
+const mark = () => { dirty = true; drawList(); };
+const move = (i, d) => { const a = data.links; [a[i], a[i + d]] = [a[i + d], a[i]]; mark(); };
+const del = i => { if (confirm('Hapus "' + data.links[i].title + '"?')) { data.links.splice(i, 1); resetForm(); mark(); } };
+function edit(i) {
+  editing = i; const l = data.links[i];
+  $('#title').value = l.title; $('#cat').value = l.category || ''; $('#url').value = l.url; $('#desc').value = l.desc || ''; $('#logo').value = l.logo || '';
+  $('#ftitle').textContent = '2. Ubah link'; $('#cancel').hidden = false; $('#edit').scrollIntoView();
+}
+function resetForm() { editing = -1; ['title', 'cat', 'url', 'desc', 'logo', 'file'].forEach(k => $('#' + k).value = ''); $('#ftitle').textContent = '2. Tambah link'; $('#cancel').hidden = true; }
+
+$('#cancel').onclick = resetForm;
+$('#add').onclick = () => {
+  const title = $('#title').value.trim(), url = safeUrl($('#url').value.trim());
+  if (!title) return toast('Judul wajib diisi.', 'err');
+  if (!url) return toast('Link harus diawali http:// atau https://', 'err');
+  let logo = $('#logo').value.trim();
+  if (logo && !/^logos\/[\w.-]+$/.test(logo) && !safeUrl(logo)) return toast('Logo harus berupa URL https atau file hasil unggahan.', 'err');
+  const item = { category: $('#cat').value.trim() || 'Lainnya', title, desc: $('#desc').value.trim(), url, logo };
+  if (editing >= 0) data.links[editing] = item; else data.links.push(item);
+  resetForm(); mark();
+};
+
+$('#file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return toast('Hanya PNG, JPG, atau WebP.', 'err');
+  if (f.size > 300 * 1024) return toast('Ukuran file maks. 300 KB.', 'err');
+  try {
+    const buf = new Uint8Array(await f.arrayBuffer()); let bin = ''; buf.forEach(c => bin += String.fromCharCode(c));
+    const ext = f.type === 'image/png' ? 'png' : f.type === 'image/webp' ? 'webp' : 'jpg';
+    const name = 'logos/' + Date.now() + '.' + ext;
+    await gh(name, { method: 'PUT', body: JSON.stringify({ message: 'Tambah logo', content: btoa(bin), branch: cfg().b }) });
+    $('#logo').value = name; toast('Logo terunggah. Klik Simpan ke daftar.', 'ok');
+  } catch (err) { toast(err.message, 'err'); }
+};
+
+$('#load').onclick = async () => {
+  const c = cfg(); if (!c.o || !c.r || !c.t) return toast('Isi username, repo, dan token.', 'err');
+  try {
+    const j = await gh(PATH + '?ref=' + encodeURIComponent(c.b));
+    data = JSON.parse(b64d(j.content)); data.links = data.links || []; data.profile = data.profile || {}; sha = j.sha; dirty = false;
+    localStorage.setItem('hub-cfg', JSON.stringify({ o: c.o, r: c.r, b: c.b }));
+    if ($('#keep').checked) sessionStorage.setItem('hub-t', c.t);
+    $('#edit').hidden = $('#listbox').hidden = false; drawList(); toast('Data dimuat.', 'ok');
+  } catch (err) { toast(err.message, 'err'); }
+};
+
+$('#commit').onclick = async () => {
+  try {
+    $('#commit').disabled = true;
+    const j = await gh(PATH, { method: 'PUT', body: JSON.stringify({ message: 'Update daftar link', content: b64e(JSON.stringify(data, null, 2) + '\n'), sha, branch: cfg().b }) });
+    sha = j.content.sha; dirty = false; drawList(); toast('Tersimpan. Situs diperbarui dalam ±1 menit.', 'ok');
+  } catch (err) { $('#commit').disabled = false; toast(err.message, 'err'); }
+};
+
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+try {
+  const s = JSON.parse(localStorage.getItem('hub-cfg') || '{}');
+  if (s.o) $('#owner').value = s.o; if (s.r) $('#repo').value = s.r; if (s.b) $('#branch').value = s.b;
+  const t = sessionStorage.getItem('hub-t'); if (t) { $('#token').value = t; $('#keep').checked = true; }
+} catch {}
+</script>
+</body>
+</html>
