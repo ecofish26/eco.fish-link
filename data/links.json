@@ -11,6 +11,13 @@
       "desc": "Ganti ini lewat admin.html",
       "url": "https://example.com",
       "logo": ""
+    },
+    {
+      "category": "Kumpulan Aplikasi",
+      "title": "Ecosystem Fishery",
+      "desc": "Semua aplikasi perikanan dalam satu tempat. Pilih, lalu langsung pakai.",
+      "url": "https://sites.google.com/view/ecosystem-fishery/ecosystem-fishery?pli=1&authuser=0",
+      "logo": ""
     }
   ]
 }
