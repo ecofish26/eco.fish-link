@@ -6,35 +6,50 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Kumpulan Webapp</title>
-<meta name="claude:search" content="Halaman hub berisi daftar link webapp per kategori dengan kolom pencarian dan tombol mode gelap. Bergaya Material You hangat, oranye dan krem, kartu bulat. Mirip Linktree atau halaman profil aplikasi.">
+<meta name="claude:search" content="Halaman hub berisi daftar link webapp per kategori yang bisa dibuka atau ditutup, dengan kolom pencarian, tombol mode gelap, dan link yang dikunci password. Bergaya Material You hangat, oranye dan krem. Mirip Linktree.">
 <style>
-:root{--bg:#fff8f0;--card:#fffdf9;--tonal:#fde9cf;--pri:#e8730c;--onpri:#fff;--line:#ecd9c0;--text:#2b2118;--muted:#7a6652;--hero1:#2b1d10;--hero2:#6b3d12}
-:root[data-theme=dark]{--bg:#1c1610;--card:#261e15;--tonal:#3a2c1c;--pri:#ffb36b;--onpri:#2b1500;--line:#4a3a28;--text:#f3e8da;--muted:#b8a690;--hero1:#120d08;--hero2:#4a2a0e}
+:root{--bg:#fff8f0;--card:#fffdf9;--tonal:#fde9cf;--pri:#e8730c;--onpri:#fff;--line:#ecd9c0;--text:#2b2118;--muted:#7a6652;--hero1:#2b1d10;--hero2:#6b3d12;--err:#c62828}
+:root[data-theme=dark]{--bg:#1c1610;--card:#261e15;--tonal:#3a2c1c;--pri:#ffb36b;--onpri:#2b1500;--line:#4a3a28;--text:#f3e8da;--muted:#b8a690;--hero1:#120d08;--hero2:#4a2a0e;--err:#ff8a80}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Google Sans",Roboto,"Segoe UI",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 .hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:calc(20px + env(safe-area-inset-top)) 16px 28px;border-radius:0 0 28px 28px}
-.hero .in{max-width:720px;margin:0 auto;position:relative}
-.top{display:flex;justify-content:flex-end;gap:8px}
+.hero .in{max-width:720px;margin:0 auto}
+.top{display:flex;justify-content:flex-end}
 .ib{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}
 .id{display:flex;gap:16px;align-items:center;margin-top:8px}
 .av{width:72px;height:72px;border-radius:20px;object-fit:cover;background:var(--tonal);color:var(--pri);display:grid;place-items:center;font-size:30px;font-weight:700;flex:none}
 h1{margin:0;font-size:22px;line-height:1.2}
 .id p{margin:4px 0 0;opacity:.8}
 main{max-width:720px;margin:0 auto;padding:16px 16px 56px}
-input[type=search]{width:100%;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+input{width:100%;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
-h2{display:inline-flex;gap:8px;align-items:center;margin:24px 0 10px;padding:4px 14px;background:var(--tonal);border-radius:999px;font-size:13px;font-weight:600}
-h2 span{color:var(--muted);font-weight:500}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-a.row{display:flex;gap:14px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:20px;color:inherit;text-decoration:none}
-a.row:hover,a.row:active{background:var(--tonal)}
+.tools{display:flex;justify-content:flex-end;gap:8px;margin:10px 0 0}
+.chip{padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+details{margin-top:12px}
+summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--tonal);border-radius:999px;font-weight:600;cursor:pointer;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary .n{color:var(--muted);font-weight:500;font-size:13px}
+summary .c{margin-left:auto;transition:transform .2s}
+details[open] summary .c{transform:rotate(180deg)}
+ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.row{display:flex;gap:14px;align-items:center;width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:20px;color:inherit;text-decoration:none;font:inherit;text-align:left;cursor:pointer}
+.row:hover,.row:active{background:var(--tonal)}
 .ic{width:46px;height:46px;border-radius:14px;object-fit:cover;background:var(--tonal);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
 .tx{flex:1;min-width:0}
 .t{font-weight:600;word-break:break-word}
 .d{color:var(--muted);font-size:13px}
 .go{width:34px;height:34px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-size:20px;flex:none}
+.go.lock{background:var(--tonal);color:var(--text);font-size:15px}
 .empty{color:var(--muted);text-align:center;padding:48px 0}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
+dialog{border:0;border-radius:28px;background:var(--card);color:var(--text);padding:24px;width:min(92vw,380px)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:0 0 4px}dialog p{margin:0 0 14px;color:var(--muted)}
+#err{color:var(--err);min-height:1.4em;margin:8px 0 0;font-size:13px}
+.bt{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.bt button,.bt a{padding:8px 20px;border-radius:999px;border:0;background:var(--tonal);color:var(--text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.bt .ok{background:var(--pri);color:var(--onpri)}
+button:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -44,13 +59,20 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
 </div></div>
 <main>
   <input id="q" type="search" placeholder="Cari aplikasi…" aria-label="Cari aplikasi" autocomplete="off">
+  <div class="tools"><button class="chip" id="openAll">Buka semua</button><button class="chip" id="closeAll">Tutup semua</button></div>
   <div id="list"></div>
   <footer>Hosted di GitHub Pages</footer>
 </main>
+<dialog id="dlg">
+  <h3 id="dt"></h3><p>Link ini dikunci. Masukkan password untuk membukanya.</p>
+  <input id="pw" type="password" autocomplete="off" placeholder="Password" aria-label="Password">
+  <div id="err" role="alert"></div>
+  <div class="bt"><button id="cx">Batal</button><button id="ok" class="ok">Buka</button></div>
+</dialog>
 <script>
 const $ = s => document.querySelector(s);
 const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
-let data = { profile: {}, links: [] };
+let data = { profile: {}, links: [] }, opened = null, cur = null;
 
 const root = document.documentElement;
 const setTheme = t => { root.dataset.theme = t; $('#th').textContent = t === 'dark' ? '☀' : '☾'; try { localStorage.setItem('theme', t); } catch {} };
@@ -68,6 +90,33 @@ function img(src, name, cls) {
   return box;
 }
 
+const unb = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decryptUrl(e, pw) {
+  const m = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb(e.s), iterations: e.n || 600000, hash: 'SHA-256' }, m, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb(e.i) }, k, unb(e.c)));
+}
+
+function ask(l) { cur = l; $('#dt').textContent = l.title; $('#pw').value = ''; $('#err').textContent = ''; $('#dlg').showModal(); $('#pw').focus(); }
+async function unlock() {
+  const pw = $('#pw').value; if (!pw || !cur) return;
+  const w = window.open('', '_blank'); if (w) w.opener = null;
+  $('#ok').disabled = true; $('#err').textContent = 'Memeriksa…';
+  try {
+    const url = safeUrl(await decryptUrl(cur.enc, pw)); if (!url) throw 0;
+    $('#pw').value = '';
+    if (w) { w.location.href = url; $('#dlg').close(); }
+    else { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Buka aplikasi'; a.className = 'ok'; $('.bt').replaceChildren(a); $('#err').textContent = ''; }
+  } catch (e) {
+    if (w) w.close();
+    $('#err').textContent = window.crypto && crypto.subtle ? 'Password salah.' : 'Browser ini tidak mendukung (butuh https).';
+  } finally { $('#ok').disabled = false; }
+}
+$('#ok').onclick = unlock;
+$('#cx').onclick = () => $('#dlg').close();
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+$('#dlg').addEventListener('close', () => { $('.bt').replaceChildren($('#cx'), $('#ok')); });
+
 function render() {
   const p = data.profile || {};
   $('#name').textContent = p.name || 'Kumpulan Webapp';
@@ -78,30 +127,41 @@ function render() {
   const box = $('#list'); box.replaceChildren();
   const groups = new Map();
   (data.links || []).forEach(l => {
-    const url = safeUrl(l.url); if (!url) return;
+    const url = l.enc ? null : safeUrl(l.url);
+    if (!l.enc && !url) return;
     if (term && !(l.title + ' ' + (l.desc || '') + ' ' + (l.category || '')).toLowerCase().includes(term)) return;
     const k = l.category || 'Lainnya';
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push({ ...l, url });
   });
+  if (opened === null) opened = new Set(groups.size ? [[...groups.keys()][0]] : []);
   if (!groups.size) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Tidak ada aplikasi yang cocok.'; box.append(e); return; }
   groups.forEach((items, cat) => {
-    const h = document.createElement('h2'); h.textContent = cat + ' ';
-    const n = document.createElement('span'); n.textContent = items.length; h.append(n);
+    const d = document.createElement('details'); d.open = !!term || opened.has(cat);
+    d.addEventListener('toggle', () => { if (!term) d.open ? opened.add(cat) : opened.delete(cat); });
+    const sm = document.createElement('summary');
+    const nm = document.createElement('span'); nm.textContent = cat;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = items.length;
+    const c = document.createElement('span'); c.className = 'c'; c.textContent = '⌄'; c.setAttribute('aria-hidden', 'true');
+    sm.append(nm, n, c);
     const ul = document.createElement('ul');
     items.forEach(l => {
       const li = document.createElement('li');
-      const a = document.createElement('a'); a.className = 'row'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      const a = document.createElement(l.enc ? 'button' : 'a'); a.className = 'row';
+      if (l.enc) a.onclick = () => ask(l); else { a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       const tx = document.createElement('div'); tx.className = 'tx';
       const t = document.createElement('div'); t.className = 't'; t.textContent = l.title; tx.append(t);
-      if (l.desc) { const d = document.createElement('div'); d.className = 'd'; d.textContent = l.desc; tx.append(d); }
-      const go = document.createElement('div'); go.className = 'go'; go.textContent = '›'; go.setAttribute('aria-hidden', 'true');
+      if (l.desc) { const x = document.createElement('div'); x.className = 'd'; x.textContent = l.desc; tx.append(x); }
+      const go = document.createElement('div'); go.className = 'go' + (l.enc ? ' lock' : ''); go.textContent = l.enc ? '🔒' : '›'; go.setAttribute('aria-hidden', 'true');
       a.append(img(l.logo, l.title, 'ic'), tx, go); li.append(a); ul.append(li);
     });
-    box.append(h, ul);
+    d.append(sm, ul); box.append(d);
   });
 }
 
+const cats = () => new Set((data.links || []).map(l => l.category || 'Lainnya'));
+$('#openAll').onclick = () => { opened = cats(); render(); };
+$('#closeAll').onclick = () => { opened = new Set(); render(); };
 fetch('data/links.json', { cache: 'no-store' })
   .then(r => r.json()).then(j => { data = j; render(); })
   .catch(() => { $('#name').textContent = 'Gagal memuat data'; });
