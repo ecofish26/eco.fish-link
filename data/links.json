@@ -46,18 +46,20 @@
       "logo": "logos/1796727127945.jpg"
     },
     {
-      "category": "SImulator Pembelajaran",
+      "category": "Simulator Pembelajaran",
       "title": "SIM-FISH EDUCATION",
       "desc": "Media Pembelajaran Interaktif 3D — Agribisnis Perikanan",
-      "url": "https://script.google.com/macros/s/AKfycbzmbNj1Yhor2cvM3MoXes-7Sy8NuJxMcgZN_LlhVod5vMhYtp7i3wZ_rIiSKJNR8U1T/exec",
-      "logo": ""
+      "logo": "",
+      "shots": [],
+      "url": "https://script.google.com/macros/s/AKfycbzmbNj1Yhor2cvM3MoXes-7Sy8NuJxMcgZN_LlhVod5vMhYtp7i3wZ_rIiSKJNR8U1T/exec"
     },
     {
-      "category": "SImulator Pembelajaran",
+      "category": "Simulator Pembelajaran",
       "title": "Fishery Supply Chain Simulator",
       "desc": "Simulasi Sistem Rantai Pasok Perikanan",
-      "url": "https://sites.google.com/view/fscsv2/fscs",
-      "logo": "logos/1796727607348.jpg"
+      "logo": "logos/1796727607348.jpg",
+      "shots": [],
+      "url": "https://sites.google.com/view/fscsv2/fscs"
     },
     {
       "category": "Jurnal Kegiatan Praktik",
@@ -209,6 +211,46 @@
       "logo": "",
       "shots": [],
       "url": "https://script.google.com/macros/s/AKfycbyeA2Gqo7WDY038UpKRIMbjpg6d3WtDcVYZd2gMJJdM5ScR14ycAq7RleWshuzMYvTm/exec"
+    },
+    {
+      "category": "Kumpulan Aplikasi",
+      "title": "Kalkulator Nilai Remidi ABP",
+      "desc": "LKPD Remidi ABP — Analisis Biaya Produksi (R/C Ratio)",
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/abp-remidi/abp-remidi"
+    },
+    {
+      "category": "Kumpulan Aplikasi",
+      "title": "Kalkulator Nilai Ujian ABP",
+      "desc": "LKPD Ujian ABP — Analisis Biaya Produksi (R/C Ratio)",
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/abp-ujian/abp-ujian"
+    },
+    {
+      "category": "Khusus Ujian",
+      "title": "Portal Kuis",
+      "desc": "Belajar lebih mudah dalam satu aplikasi",
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/portalkuisonline/portal-kuis-online"
+    },
+    {
+      "category": "Khusus Ujian",
+      "title": "TRY OUT TKA PKK/KIK",
+      "desc": "",
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/tkakikpkk/tka-pkkkik"
+    },
+    {
+      "category": "Khusus Ujian",
+      "title": "TRY OUT TKA AGRIBISNIS PERIKANAN",
+      "desc": "",
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/tka-ap/tka-agribisnis-perikanan"
     }
   ]
 }
