@@ -153,6 +153,22 @@
       "logo": "",
       "shots": [],
       "url": "https://sites.google.com/view/modul-ajar-ai-v4/modul-ajar-ai"
+    },
+    {
+      "category": "Peminjaman & Pengembalian Alat",
+      "title": "SI-PINTER",
+      "desc": "Sistem Informasi & Peminjaman Agribisnis Perikanan",
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/peminjamanapat/peminjaman"
+    },
+    {
+      "category": "Peminjaman & Pengembalian Alat",
+      "title": "SI-PINTER",
+      "desc": "Sistem Informasi & Pengembalian Agribisnis Perikanan",
+      "logo": "",
+      "shots": [],
+      "url": "https://sites.google.com/view/pengembalianapat/pengembalian"
     }
   ]
 }
